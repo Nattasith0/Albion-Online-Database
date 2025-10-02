@@ -1,0 +1,292 @@
+/* ======= Base ======= */
+:root {
+    --bg: #0e0f12;
+    /* พื้นหลังเข้ม */
+    --panel: #17181d;
+    /* กล่อง/การ์ด */
+    --muted: #9aa4b2;
+    /* สีอธิบาย */
+    --text: #e9edf3;
+    /* ตัวอักษร */
+    --maroon: #4b1a12;
+    /* แถบหัว */
+    --maroon-2: #5b1f16;
+    /* hover */
+    --orange: #f15a29;
+    /* ปุ่ม/CTA */
+    --orange-2: #ff7a4b;
+    /* hover ปุ่ม */
+    --gold: #f2c14e;
+    /* ไฮไลต์ */
+    --line: #2a2f38;
+    /* เส้นคั่น */
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+
+    /* 🔥 พื้นหลังใหม่ */
+    background:
+        linear-gradient(rgba(10, 10, 15, 0.85), rgba(10, 10, 15, 0.95)),
+        url('images/bg-fantasy.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* ======= Header / Nav ======= */
+.site-topbar {
+    background: linear-gradient(180deg, var(--maroon), var(--maroon-2));
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow);
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 18px
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: .5px
+}
+
+.brand img {
+    height: 26px
+}
+
+.brand span {
+    font-size: 18px
+}
+
+.nav {
+    margin-left: auto;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap
+}
+
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    opacity: .9;
+    padding: 8px 2px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav a:hover {
+    opacity: 1;
+    border-bottom-color: var(--gold)
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-left: 14px
+}
+
+.btn,
+button.btn {
+    background: #2a2f38;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.btn-cta {
+    background: var(--orange);
+    font-weight: 800
+}
+
+.btn-cta:hover {
+    background: var(--orange-2)
+}
+
+/* ======= Hero ======= */
+.hero {
+    position: relative;
+    min-height: 56vh;
+    display: grid;
+    place-items: center;
+    background: center/cover no-repeat var(--panel);
+    box-shadow: var(--shadow);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, transparent 0 40%, rgba(0, 0, 0, .45) 60%),
+        linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .75));
+}
+
+.hero-inner {
+    position: relative;
+    text-align: center;
+    max-width: 900px;
+    padding: 32px
+}
+
+.kicker {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: .1em
+}
+
+.hero h1 {
+    margin: 8px 0 10px;
+    font-size: 44px;
+    line-height: 1.15;
+    text-transform: uppercase;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .3);
+}
+
+.hero p {
+    color: #d6d9df;
+    margin: 0 0 18px;
+    font-size: 16px
+}
+
+/* ======= Panels / Cards ======= */
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow)
+}
+
+.section {
+    max-width: 1100px;
+    margin: 26px auto;
+    padding: 0 16px
+}
+
+.section h2 {
+    margin: 0 0 12px
+}
+
+/* ======= Tables ======= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow)
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line)
+}
+
+th {
+    background: #1d2027;
+    text-align: left;
+    font-weight: 700
+}
+
+tr:hover td {
+    background: #141821
+}
+
+/* ======= Forms ======= */
+input,
+select,
+textarea {
+    background: #121419;
+    color: var(--text);
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin: 10px 0 6px;
+    color: #cbd3dc
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+}
+
+.actions-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px
+}
+
+/* ======= Utils ======= */
+.m-0 {
+    margin: 0
+}
+
+.mt-2 {
+    margin-top: 8px
+}
+
+.mt-3 {
+    margin-top: 16px
+}
+
+.mt-4 {
+    margin-top: 24px
+}
+
+.center {
+    text-align: center
+}
+
+/* Dashboard Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 20px;
+    border: 1px solid var(--line);
+}
+
+.stat-card h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: var(--gold);
+}
+
+.stat-card p {
+    font-size: 16px;
+    font-weight: 600;
+}
